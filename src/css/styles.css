@@ -1287,3 +1287,47 @@ input:focus,select:focus{border-color:rgba(255,207,51,.55);box-shadow:0 0 0 4px 
     min-width: 500px;
   }
 }
+
+
+/* Lista de confirmados visível para todos os membros */
+.barbecue-confirmed-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.barbecue-confirmed-panel__head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.barbecue-confirmed-panel__head strong {
+  font-size: .82rem;
+}
+
+.barbecue-confirmed-panel .barbecue-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.barbecue-confirmed-panel .barbecue-person {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .barbecue-confirmed-panel__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .barbecue-confirmed-panel__head .meta-chip {
+    width: fit-content;
+  }
+}
