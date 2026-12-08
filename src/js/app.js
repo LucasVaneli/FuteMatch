@@ -436,11 +436,26 @@ const renderBarbecue = () => {
               : `Faltam ${remainingDays} dias`
           : `Confirmação abre em ${remainingDays - 7} dia(s)`;
 
+        const confirmations = repository.getBarbecueConfirmations(event.id);
+        const goingPlayers = confirmations
+          .filter((item) => item.status === "going")
+          .map((item) => repository.getPlayerById(item.playerId))
+          .filter(Boolean);
+
+        const confirmedList = goingPlayers.length
+          ? goingPlayers
+              .map(
+                (confirmedPlayer) =>
+                  `<span class="barbecue-person">🔥 ${escapeHtml(confirmedPlayer.name)}</span>`,
+              )
+              .join("")
+          : '<span class="muted">Ninguém confirmou ainda.</span>';
+
         return `<article class="barbecue-card"><div class="barbecue-card__head"><div><span class="section-kicker">${escapeHtml(group?.name ?? "Patota")}</span><h3>🔥 ${formatDate(event.date)}</h3></div><span class="meta-chip">${availabilityText}</span></div><p>Ficar no churrasco vale <strong>+4 pontos</strong>.</p>${
           confirmationOpen
             ? `<div class="barbecue-actions"><button class="button button--success ${going ? "is-selected" : ""}" type="button" data-barbecue-response="going" data-barbecue-event="${event.id}">✓ Vou ficar</button><button class="button ${notGoing ? "button--danger is-selected" : "button--ghost"}" type="button" data-barbecue-response="not_going" data-barbecue-event="${event.id}">Não vou ficar</button></div>`
             : `<div class="barbecue-locked">A confirmação ficará disponível 7 dias antes.</div>`
-        }</article>`;
+        }<div class="barbecue-confirmed-panel"><div class="barbecue-confirmed-panel__head"><strong>Quem vai</strong><span class="meta-chip">${goingPlayers.length} confirmado(s)</span></div><div class="barbecue-people">${confirmedList}</div></div></article>`;
       })
       .join("");
   }
